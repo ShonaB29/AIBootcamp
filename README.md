@@ -106,21 +106,3 @@ For query vector \(q\) and chunk vector \(d\):
 
 A score closer to 1 indicates a more similar direction between the vectors. The code ranks chunks by descending cosine similarity and returns the top-k passages.
 
-## Notes and limitations
-
-- The default chunking is character-based and preserves page numbers. For production, consider token-aware or sentence-aware chunking.
-- This starter project stores vectors locally as NumPy arrays. It is suitable for a small PDF; a vector database can be added later.
-- Similarity is a retrieval signal, not proof that a passage answers the question.
-- PDF extraction quality depends on the PDF. Tables, columns, and scanned pages may need extra processing.
-- The notebook and CLI share the same core implementation in `main.py`, reducing duplicated logic.
-
-## Suggested Git workflow
-
-```bash
-git init
-git add .
-git commit -m "Build end-to-end PDF RAG pipeline"
-git branch -M main
-git remote add origin <your-repository-url>
-git push -u origin main
-```
